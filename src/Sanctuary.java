@@ -6,15 +6,27 @@ import java.util.ArrayList;
 public class Sanctuary {
     // TODO M5: Declare private fields: name (String), island (String),
     //          capacity (int), animals (ArrayList<Animal>)
+    private String name;
+    private String island;
+    private int capacity;
+    private ArrayList<Animal> animals;
 
     /**
      * TODO M5: Implement constructor
      */
     public Sanctuary(String name, String island, int capacity) {
+        this.name=name;
+        this.island=island;
+        this.capacity=capacity;
+        this.animals=new ArrayList<>();
         // TODO M5: Initialize all fields, create empty ArrayList
     }
 
     // TODO M5: Write getters for name, island, capacity, and animals
+    public String getName() {return name};
+    public String getIsland() {return island};
+    public int getCapacity() {return capacity};
+    public ArrayList<Animal> getAnimals() {return animals};
 
     /**
      * Adds an animal to this sanctuary.
@@ -25,7 +37,11 @@ public class Sanctuary {
      */
     public boolean addAnimal(Animal a) {
         // TODO M5: Validate and add
-        return false;
+        if (a == null) return false;
+        if (animals.size() >= capacity) return false;
+        if (!a.getIsland().equals(island)) return false;
+        animals.add(a);
+        return true;
     }
 
     /**
@@ -35,6 +51,11 @@ public class Sanctuary {
      */
     public Animal removeAnimal(int animalId) {
         // TODO M5: Find by ID, remove, and return
+        for (int i = 0; i < animals.size(); i++) {
+            if (animals.get(i).getAnimalId() == animalId) {
+                return animals.remove(i);
+            }
+        }
         return null;
     }
 
@@ -43,7 +64,7 @@ public class Sanctuary {
      */
     public int getAnimalCount() {
         // TODO M5
-        return 0;
+        return { return animals.size(); };
     }
 
     /**
@@ -53,7 +74,12 @@ public class Sanctuary {
      */
     public ArrayList<Animal> getAnimalsOfType(String type) {
         // TODO M7: Filter by getType()
-        return new ArrayList<Animal>();
+        ArrayList<Animal> result = new ArrayList<>();
+        for (Animal a : animals) {
+            if (a.getType().equals(type)) result.add(a);
+        }
+        return result;
+
     }
 
     /**
@@ -63,7 +89,9 @@ public class Sanctuary {
      */
     public double getDailyFoodBudget() {
         // TODO M7: Sum getDailyFoodCostTTD() for all animals
-        return 0.0;
+        double total = 0;
+        for (Animal a : animals) total += a.getDailyFoodCostTTD();
+        return Math.round(total * 100.0) / 100.0;
     }
 
     /**
@@ -74,7 +102,11 @@ public class Sanctuary {
      */
     public ArrayList<Animal> getRelocatableAnimals() {
         // TODO M8: Filter using instanceof Relocatable
-        return new ArrayList<Animal>();
+        ArrayList<Animal> result = new ArrayList<>();
+        for (Animal a : animals) {
+            if (a instanceof Relocatable) result.add(a);
+        }
+        return result;
     }
 
     /**
@@ -84,7 +116,12 @@ public class Sanctuary {
      */
     public Animal getMostExpensiveAnimal() {
         // TODO M7: Find max by getDailyFoodCostTTD()
-        return null;
+        if (animals.isEmpty()) return null;
+        Animal max = animals.get(0);
+        for (Animal a : animals) {
+            if (a.getDailyFoodCostTTD() > max.getDailyFoodCostTTD()) max = a;
+        }
+        return max;
     }
 
     /**
@@ -97,6 +134,16 @@ public class Sanctuary {
      */
     public boolean transferAnimal(int animalId, Sanctuary target) {
         // TODO M8: Remove animal, check Relocatable, relocate, add to target
+        Animal a = removeAnimal(animalId);
+        if (a == null) return false;
+        if (!(a instanceof Relocatable)) {
+            animals.add(a); // put it back
+            return false;
+        }
+        Relocatable r = (Relocatable) a;
+        r.relocateTo(target.getIsland());
+        return target.addAnimal(a);
+    }
         return false;
     }
 
@@ -106,6 +153,9 @@ public class Sanctuary {
      * TODO M5: Implement printRoster
      */
     public void printRoster() {
+        for (Animal a : animals) {
+            System.out.println("  " + a.toString());
+        }
         // TODO M5: Loop and print
     }
 
@@ -118,6 +168,7 @@ public class Sanctuary {
     @Override
     public String toString() {
         // TODO M5: Return formatted string
-        return "";
+        return return String.format("%s (%s) [%d/%d animals]", name, island, animals.size(), capacity);
+    };
     }
-}
+
