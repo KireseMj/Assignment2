@@ -16,7 +16,7 @@ public class Reptile extends Animal implements Trackable {
      */
     public Reptile(String species, String nickname, String island, double weightKg, String healthStatus,
                    boolean isVenomous, double lengthCm) {
-        super(species,nickname, island, weightKg, healthStatus)
+        super(species,nickname, island, weightKg, healthStatus);
         this.isVenomous = isVenomous;
         this.lengthCm = lengthCm;
         // TODO M2: Call super constructor
@@ -28,19 +28,19 @@ public class Reptile extends Animal implements Trackable {
     /**
      * TODO M2: Implement getType() - returns "Reptile"
      */
-    public boolean isVenomous() {return isVenomous}
+    public boolean isVenomous() {return isVenomous;}
 
-    public double getLengthCm(){return lengthCm()}
+    public double getLengthCm(){return lengthCm();}
 
     @Override
-    public String getype() {return "Reptile"}
+    public String getype() {return "Reptile";}
 
     /**
      * Daily food cost = 25.0 + weightKg * 2.0
      * TODO M2: Implement getDailyFoodCostTTD()
      */
     @Override
-    public double getDailyFoodCostTTD() {return 25.0 +getWeightKg() * 2.0}
+    public double getDailyFoodCostTTD() {return 25.0 +getWeightKg() * 2.0;}
 
     // --- Trackable methods ---
     // TODO M4: Implement logSighting(String date, String location)
@@ -57,7 +57,7 @@ public class Reptile extends Animal implements Trackable {
     // TODO M4: Implement getLastSighting()
     @Override
     public String getLastSighting(){
-        if (getSightingCount().isEmpty()) {return "no sightings recorded"};
+        if (getSightingCount().isEmpty()) {return "no sightings recorded";};
         return logSighting().get(logSighting().size()-1);
     }
 

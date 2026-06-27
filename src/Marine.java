@@ -33,14 +33,14 @@ public class Marine  extends Animal implements Trackable, Relocatable {
      * TODO M2: Implement getType() - returns "Marine"
      */
     @Override
-    public String getType() {return "Marine"};
+    public String getType() {return "Marine";}
 
     /**
      * Daily food cost = 50.0 + weightKg * 3.0
      * TODO M2: Implement getDailyFoodCostTTD()
      */
     @Override
-    public double getDailyFoodCostTTD(){return 50.0 + getWeightKg() * 3.0};
+    public double getDailyFoodCostTTD(){return 50.0 + getWeightKg() * 3.0;}
 
     // --- Trackable methods ---
     // TODO M4: Implement logSighting(String date, String location)
@@ -58,7 +58,7 @@ public class Marine  extends Animal implements Trackable, Relocatable {
     // TODO M4: Implement getLastSighting()
     @Override
     public String getLastSighting(){
-        if (getSightingCount().isEmpty()) {return "no sightings recorded"};
+        if (getSightingCount().isEmpty()) {return "no sightings recorded";}
         return logSighting().get(logSighting().size()-1);
     }
 

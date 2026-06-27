@@ -23,10 +23,10 @@ public class Sanctuary {
     }
 
     // TODO M5: Write getters for name, island, capacity, and animals
-    public String getName() {return name};
-    public String getIsland() {return island};
-    public int getCapacity() {return capacity};
-    public ArrayList<Animal> getAnimals() {return animals};
+    public String getName() {return name;}
+    public String getIsland() {return island;}
+    public int getCapacity() {return capacity;}
+    public ArrayList<Animal> getAnimals() {return animals;}
 
     /**
      * Adds an animal to this sanctuary.
@@ -64,12 +64,12 @@ public class Sanctuary {
      */
     public int getAnimalCount() {
         // TODO M5
-        return { return animals.size(); };
-    }
+        return {animals.size();}
+
 
     /**
      * Returns a new ArrayList containing only animals of the given type.
-     *
+     /**
      * TODO M7: Implement getAnimalsOfType
      */
     public ArrayList<Animal> getAnimalsOfType(String type) {
@@ -143,9 +143,8 @@ public class Sanctuary {
         Relocatable r = (Relocatable) a;
         r.relocateTo(target.getIsland());
         return target.addAnimal(a);
-    }
-        return false;
-    }
+    };
+
 
     /**
      * Prints each animal's toString, indented by 2 spaces.
@@ -168,7 +167,7 @@ public class Sanctuary {
     @Override
     public String toString() {
         // TODO M5: Return formatted string
-        return return String.format("%s (%s) [%d/%d animals]", name, island, animals.size(), capacity);
+        return String.format("%s (%s) [%d/%d animals]", name, island, animals.size(), capacity);
     };
     }
 
